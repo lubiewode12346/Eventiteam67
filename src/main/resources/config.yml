@@ -1,0 +1,131 @@
+# debug: true = w konsoli serwera pojawiają się wpisy o trafieniach i zamrożeniach (do szukania błędów).
+debug: false
+
+# Komunikat, gdy zdolność jest na cooldownie. {time} = pozostałe sekundy.
+# Kody kolorów: & (np. &c = czerwony, &e = żółty, &b = niebieski)
+cooldown-message: "&cPoczekaj jeszcze &e{time}s&c!"
+
+# Typy zdolności (type) i pola, których używają:
+#   SLOW_ON_HIT      - po trafieniu Slowness: duration-seconds, amplifier, cooldown-seconds
+#   LIFESTEAL        - po trafieniu leczy atakującego: value (0.2 = 20% obrażeń), cooldown-seconds
+#   FREEZE_ON_HIT    - po trafieniu zamraża w miejscu (także w powietrzu): duration-seconds, cooldown-seconds
+#   WEB_ON_HIT       - po trafieniu pajęczyny wokół wroga: width, length, duration-seconds (czas do zniknięcia), cooldown-seconds
+#   CAGE_ON_HIT      - po trafieniu klatka dla atakującego i wroga: width, length, duration-seconds, cooldown-seconds
+#   LIGHTNING_ON_USE - prawy klik: piorun w celowany cel (do 30 bloków): damage (HP, 16 = 8 serc),
+#                      duration-seconds (zamrożenie), cooldown-seconds
+#   POTION_ON_USE    - prawy klik: efekt dla siebie: effect, duration-seconds, amplifier, cooldown-seconds
+#
+# enchants: nazwa enchantu małymi literami i poziom, np. sharpness: 7
+# custom-model-data: 0 = brak. Przedmiot rozpoznawany jest po ID w danych, więc CMD nie musi być unikalne.
+
+items:
+  lodowy_excalibur:
+    name: "&b&lLodowy Excalibur"
+    material: NETHERITE_SWORD
+    custom-model-data: 1001
+    enchants:
+      sharpness: 7
+      unbreaking: 5
+    lore:
+      - "&8» &fUderzenie: &bZamraża wroga na 3 s"
+      - "&8» &fWróg nie może się ruszać ani patrzeć"
+      - "&8» &fPrawy klik: &blodowy piorun (zamraża 5 s, 8 serc)"
+      - "&8» &fCooldown piorunu: 50 s"
+    abilities:
+      - type: FREEZE_ON_HIT
+        duration-seconds: 3
+      - type: LIGHTNING_ON_USE
+        damage: 16
+        duration-seconds: 5
+        cooldown-seconds: 50
+
+  pajeczy_miecz:
+    name: "&a&lPajęczy Miecz"
+    material: NETHERITE_SWORD
+    custom-model-data: 1002
+    enchants:
+      sharpness: 6
+      unbreaking: 5
+    lore:
+      - "&8» &fUderzenie: &aPajęczyny 3×9 przy wrogu"
+      - "&8» &fCooldown: 8 s"
+    abilities:
+      - type: WEB_ON_HIT
+        width: 3
+        length: 9
+        duration-seconds: 8
+        cooldown-seconds: 8
+
+  kosa_zabojcy:
+    name: "&5&lKosa Zabójcy"
+    material: DIAMOND_HOE
+    custom-model-data: 1003
+    enchants:
+      unbreaking: 5
+    lore:
+      - "&8» &fUderzenie: &5Klatka 9×9 na 15 s (oboje w środku)"
+      - "&8» &fCooldown: 15 s"
+    abilities:
+      - type: CAGE_ON_HIT
+        width: 9
+        length: 9
+        duration-seconds: 15
+        cooldown-seconds: 15
+
+  stary_miecz_elfa:
+    name: "&2&lMiecz Starego Elfa"
+    material: DIAMOND_SWORD
+    custom-model-data: 1004
+    enchants:
+      sharpness: 6
+      unbreaking: 5
+    lore:
+      - "&8» &fUderzenie: &ePiorun 30 serc (60 HP)"
+      - "&8» &fCooldown: 10 s"
+    abilities:
+      - type: LIGHTNING_ON_HIT
+        damage: 60
+        cooldown-seconds: 10
+
+  szabla_rudolfa:
+    name: "&c&lSzabla Rudolfa"
+    material: NETHERITE_SWORD
+    custom-model-data: 1005
+    enchants:
+      sharpness: 6
+      unbreaking: 5
+    lore:
+      - "&8» &fUderzenie: &aPajęczyna 3×3 na 5 s, cooldown 10 s"
+      - "&8» &fPrawy klik: &eGrom (5 serc) i zamrożenie 3 s, cooldown 30 s"
+    abilities:
+      - type: WEB_ON_HIT
+        width: 3
+        length: 3
+        duration-seconds: 5
+        cooldown-seconds: 10
+      - type: LIGHTNING_ON_USE
+        damage: 10
+        duration-seconds: 3
+        cooldown-seconds: 30
+
+  choinkowy_miecz:
+    name: "&a&lChoinkowy Miecz"
+    material: IRON_SWORD
+    custom-model-data: 1006
+    enchants:
+      sharpness: 5
+      unbreaking: 3
+    lore:
+      - "&8» &fPrawy klik: &dRegeneracja II na 10 s, cooldown 30 s"
+      - "&8» &fUderzenie: &6Klatka 5×5 na 8 s, cooldown 15 s"
+    abilities:
+      - type: POTION_ON_USE
+        effect: regeneration
+        amplifier: 1
+        duration-seconds: 10
+        cooldown-seconds: 30
+      - type: CAGE_ON_HIT
+        width: 5
+        length: 5
+        duration-seconds: 8
+        cooldown-seconds: 15

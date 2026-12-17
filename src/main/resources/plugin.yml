@@ -1,0 +1,17 @@
+name: EventItems
+version: 1.0.0
+main: pl.mc.eventitems.EventItemsPlugin
+api-version: '1.21'
+description: Szablon eventowych przedmiotów z zdolnościami, konfigurowanych w config.yml
+
+commands:
+  eventitem:
+    description: Zarządzanie eventowymi przedmiotami
+    usage: /eventitem <give|list|reload> [gracz] [id] [ilość]
+    aliases: [ei]
+    permission: eventitems.admin
+
+permissions:
+  eventitems.admin:
+    description: Dostęp do komend /eventitem
+    default: op
